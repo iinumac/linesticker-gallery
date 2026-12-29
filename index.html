@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゆる敬語わんこ スタンプ一覧</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237494C0'/%3E%3Ccircle cx='32' cy='34' r='18' fill='%23F5E1BE' stroke='%234E382C' stroke-width='3'/%3E%3Cellipse cx='16' cy='30' rx='6' ry='11' fill='%23E3C291' stroke='%234E382C' stroke-width='3'/%3E%3Cellipse cx='48' cy='30' rx='6' ry='11' fill='%23E3C291' stroke='%234E382C' stroke-width='3'/%3E%3Ccircle cx='25' cy='32' r='2.8' fill='%234E382C'/%3E%3Ccircle cx='39' cy='32' r='2.8' fill='%234E382C'/%3E%3Ccircle cx='32' cy='38' r='2.4' fill='%234E382C'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --primary-text: #ffffff;
+    --accent: #0f766e;
+    --accent-soft: #f0fdfa;
+    --warn-bg: #fef3c7;
+    --warn-text: #92400e;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --chip-bg: #f1f5f9;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 10px 24px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --primary-text: #ffffff;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --warn-bg: rgba(245, 158, 11, 0.2);
+      --warn-text: #fcd34d;
+      --ok-bg: rgba(34, 197, 94, 0.2);
+      --ok-text: #86efac;
+      --chip-bg: #334155;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  /* 上部固定サムネ付きタブバー（Macでの高速切替・モバイル横スクロール対応） */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .topbar-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 14px;
+    white-space: nowrap;
+    padding-right: 10px;
+    border-right: 1px solid var(--border);
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.14s ease;
+    flex-shrink: 0;
+  }
+  .tab-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-text);
+  }
+  .tab-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    object-fit: contain;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+  }
+  .tab-count {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(100, 116, 139, 0.18);
+    color: inherit;
+  }
+  .tab-btn.active .tab-count {
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .kbd {
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(100, 116, 139, 0.14);
+    color: var(--muted);
+    border: 1px solid rgba(100, 116, 139, 0.25);
+  }
+  .tab-btn.active .kbd {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .page-head h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .page-head .sub {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .set-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .set-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+  .set-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+  }
+  .set-hero {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #7494C0;
+    position: relative;
+    padding: 12px;
+  }
+  .set-hero img {
+    max-width: 100%;
+    max-height: 196px;
+    object-fit: contain;
+  }
+  .set-badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--text);
+  }
+  .pill.type-animated { background: #dbeafe; color: #1e40af; }
+  .pill.type-static { background: #fce7f3; color: #9d174d; }
+  .pill.status { background: var(--warn-bg); color: var(--warn-text); }
+  .set-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .set-title { font-size: 16px; font-weight: 800; margin: 0; }
+  .set-desc { font-size: 13px; color: var(--muted); margin: 0; flex: 1; }
+  .set-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .format-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+  .open-cta {
+    color: var(--primary);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .toolbar-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .group-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 2px;
+  }
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .seg-btn:hover { background: var(--chip-bg); }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .btn.primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-text);
+  }
+  .btn.primary:hover { filter: brightness(1.06); }
+  .btn.mini {
+    padding: 4px 8px;
+    font-size: 11px;
+    border-radius: 6px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 180px;
+    max-width: 320px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .cat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .cat-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cat-chip.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .tip-bar {
+    background: var(--primary-soft);
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+  .sticker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-head {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .card-title {
+    font-weight: 800;
+    font-size: 13px;
+    word-break: break-word;
+  }
+  .card-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .stage {
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 8px;
+    transition: background 0.15s ease;
+  }
+  .stage.bg-line { background: #7494C0; }
+  .stage.bg-white { background: #FFFFFF; }
+  .stage.bg-dark { background: #111111; }
+  .stage.bg-checker {
+    background-color: #ffffff;
+    background-image:
+      linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+      linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+      linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  }
+  /* iPhone Safari の長押しコピー・写真保存メニューを有効化 */
+  .stage img {
+    max-width: 100%;
+    max-height: 224px;
+    object-fit: contain;
+    cursor: grab;
+    -webkit-touch-callout: default;
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+  .stage img:active { cursor: grabbing; }
+  .stage-badge {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.68);
+    color: #ffffff;
+    pointer-events: none;
+  }
+  .stage-badge.fallback {
+    background: rgba(180, 83, 9, 0.88);
+  }
+  .card-actions {
+    padding: 9px 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .action-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .action-row .copy-main { flex: 1; }
+  .dl-row {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .status-box {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .empty {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(15, 23, 42, 0.94);
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 100;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  @media (max-width: 640px) {
+    .brand { display: none; }
+    .kbd { display: none; }
+    .container { padding: 12px 10px 36px; }
+    .set-grid { grid-template-columns: 1fr; }
+    .sticker-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .stage { height: 170px; }
+    .stage img { max-height: 154px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">ゆる敬語わんこ スタンプ一覧</div>
+    <nav id="tabs" class="tabs" aria-label="スタンプセット切替"></nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="view-loading" class="status-box">スタンプ一覧を読み込んでいます…</section>
+  <section id="view-list" class="hidden"></section>
+  <section id="view-set" class="hidden"></section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const MODE_LABELS = {
+    apng: '動く APNG',
+    gif: '動く GIF（無限ループ）',
+    static: '透過静止画',
+    illustration: '元イラスト（高解像度・白背景）',
+  };
+  const DL_LABELS = {
+    apng: '⬇ APNG',
+    gif: '⬇ GIF',
+    static: '⬇ 透過PNG',
+    illustration: '⬇ 元イラスト',
+  };
+  const BG_MODES = [
+    { id: 'line', label: 'LINE青' },
+    { id: 'white', label: '白' },
+    { id: 'dark', label: 'ダーク' },
+    { id: 'checker', label: '透過チェック' },
+  ];
+  const CAN_SHARE = typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
+
+  let DATA = { title: "ゆる敬語わんこ スタンプ一覧", sets: [], assets: {} };
+  let ASSETS = {};
+  let SETS = [];
+
+  // 取得済みBlobのインメモリキャッシュ（コピー・共有・リプレイで再通信しない）
+  const blobCache = new Map();
+
+  async function fetchAssetBlob(key) {
+    if (blobCache.has(key)) return blobCache.get(key);
+    const meta = ASSETS[key];
+    if (!meta || !meta.url) return null;
+    const res = await fetch(meta.url);
+    if (!res.ok) throw new Error(`画像の取得に失敗しました (${res.status})`);
+    const blob = await res.blob();
+    blobCache.set(key, blob);
+    return blob;
+  }
+
+  function getAssetUrl(key) {
+    const meta = ASSETS[key];
+    return meta && meta.url ? meta.url : '';
+  }
+
+  const state = {
+    activeTab: 'list',
+    modeBySet: {},
+    bg: 'line',
+    copyBg: 'transparent',
+    category: 'すべて',
+    query: '',
+  };
+
+  let toastTimer = null;
+  function showToast(msg, duration = 2600) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), duration);
+  }
+
+  function formatKB(bytes) {
+    return (bytes / 1024).toFixed(bytes >= 1024 * 1024 ? 0 : 1) + ' KB';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function resolveItemFormat(item, desiredMode) {
+    if (item.formats[desiredMode]) return { mode: desiredMode, isFallback: false, info: item.formats[desiredMode] };
+    const order = ['static', 'apng', 'gif', 'illustration'];
+    for (const m of order) {
+      if (item.formats[m]) return { mode: m, isFallback: true, info: item.formats[m] };
+    }
+    return null;
+  }
+
+  function getDownloadFilename(setId, itemId, mode) {
+    if (mode === 'apng') return `${setId}_${itemId}_apng.png`;
+    if (mode === 'gif') return `${setId}_${itemId}.gif`;
+    if (mode === 'static') return `${setId}_${itemId}_static.png`;
+    if (mode === 'illustration') return `${setId}_${itemId}_illust.png`;
+    return `${setId}_${itemId}.png`;
+  }
+
+  async function downloadAsset(setId, itemId, mode, key) {
+    try {
+      const blob = await fetchAssetBlob(key);
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = getDownloadFilename(setId, itemId, mode);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`保存しました: ${a.download}`);
+    } catch {
+      showToast('画像の保存に失敗しました');
+    }
+  }
+
+  async function shareAsset(setObj, item, desiredMode) {
+    const resolved = resolveItemFormat(item, desiredMode);
+    if (!resolved) return;
+    try {
+      const blob = await fetchAssetBlob(resolved.info.key);
+      if (!blob) return;
+      const fname = getDownloadFilename(setObj.id, item.id, resolved.mode);
+      const file = new File([blob], fname, { type: blob.type || 'image/png' });
+      if (!navigator.canShare({ files: [file] })) {
+        showToast('この端末・ブラウザではファイル共有非対応です。画像長押しまたは保存をご利用ください。', 3600);
+        return;
+      }
+      await navigator.share({ files: [file], title: item.label });
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      showToast('共有を開けませんでした。画像長押しまたは保存をご利用ください。', 3600);
+    }
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(`セリフをコピーしました: 「${text}」`);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast(`セリフをコピーしました: 「${text}」`);
+    }
+  }
+
+  async function blobToPngWithBg(blob, bgColor) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext('2d');
+      if (bgColor) {
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+      ctx.drawImage(img, 0, 0);
+      return await new Promise((resolve, reject) => {
+        canvas.toBlob(b => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png');
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function copyImage(item, activeMode) {
+    const targetMode = activeMode === 'illustration' && item.formats.illustration ? 'illustration' : 'static';
+    const ref = item.formats[targetMode] || item.formats.apng || item.formats.illustration;
+    if (!ref) {
+      showToast('コピー可能な画像がありません');
+      return;
+    }
+    if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+      showToast('この環境ではボタンコピー非対応です。画像を右クリック（スマホは長押し）してください。', 4000);
+      return;
+    }
+    try {
+      const rawBlob = await fetchAssetBlob(ref.key);
+      let outBlob = rawBlob;
+      if (targetMode !== 'illustration' && state.copyBg === 'white') {
+        outBlob = await blobToPngWithBg(rawBlob, '#FFFFFF');
+      } else if (rawBlob.type !== 'image/png') {
+        outBlob = await blobToPngWithBg(rawBlob, state.copyBg === 'white' ? '#FFFFFF' : null);
+      }
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': outBlob })]);
+      if (targetMode === 'illustration') {
+        showToast(`元イラスト（${ref.w}×${ref.h}px）をコピーしました`);
+      } else if (activeMode === 'apng' || activeMode === 'gif') {
+        showToast(`静止画（${state.copyBg === 'white' ? '白背景' : '透過'}PNG）をコピーしました ※アニメは「動く GIF」で右クリックコピー／共有可`, 3600);
+      } else {
+        showToast(`静止画（${state.copyBg === 'white' ? '白背景' : '透過'}PNG）をコピーしました`);
+      }
+    } catch {
+      showToast('自動コピーが制限されています。画像を右クリック（スマホは長押し）してください。', 4200);
+    }
+  }
+
+  // 再通信なしでBlob URLを生成し直してAPNGを先頭フレームから再生
+  async function replayImg(img) {
+    const key = img.dataset.key;
+    if (!key) return;
+    try {
+      const blob = await fetchAssetBlob(key);
+      if (!blob) return;
+      if (img.dataset.replayUrl) {
+        URL.revokeObjectURL(img.dataset.replayUrl);
+      }
+      const nextUrl = URL.createObjectURL(blob);
+      img.dataset.replayUrl = nextUrl;
+      img.src = '';
+      requestAnimationFrame(() => { img.src = nextUrl; });
+    } catch {
+      showToast('リプレイに失敗しました');
+    }
+  }
+
+  function renderTabs() {
+    const tabsEl = document.getElementById('tabs');
+    let html = `
+      <button class="tab-btn ${state.activeTab === 'list' ? 'active' : ''}" data-tab="list">
+        <span>📚 セット一覧</span>
+        <span class="tab-count">${SETS.length}</span>
+        <span class="kbd">0</span>
+      </button>
+    `;
+    SETS.forEach((s, idx) => {
+      const thumbUrl = s.thumb_key ? getAssetUrl(s.thumb_key) : '';
+      const active = state.activeTab === s.id ? 'active' : '';
+      const shortcut = idx < 9 ? `<span class="kbd">${idx + 1}</span>` : '';
+      html += `
+        <button class="tab-btn ${active}" data-tab="${escapeHtml(s.id)}" title="${escapeHtml(s.name)}">
+          ${thumbUrl ? `<img class="tab-thumb" src="${thumbUrl}" alt="">` : ''}
+          <span>${escapeHtml(s.short_name || s.name)}</span>
+          <span class="tab-count">${s.sticker_count}</span>
+          ${shortcut}
+        </button>
+      `;
+    });
+    tabsEl.innerHTML = html;
+    tabsEl.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+  }
+
+  function switchTab(tabId) {
+    state.activeTab = tabId;
+    state.category = 'すべて';
+    state.query = '';
+    renderTabs();
+    if (tabId === 'list') {
+      document.getElementById('view-list').classList.remove('hidden');
+      document.getElementById('view-set').classList.add('hidden');
+      renderSetList();
+    } else {
+      document.getElementById('view-list').classList.add('hidden');
+      document.getElementById('view-set').classList.remove('hidden');
+      renderSetDetail(SETS.find(s => s.id === tabId));
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function renderSetList() {
+    const view = document.getElementById('view-list');
+    const cards = SETS.map(s => {
+      const heroUrl = s.hero_key ? getAssetUrl(s.hero_key) : '';
+      const typeLabel = s.type === 'animated' ? '動くスタンプ' : '通常スタンプ';
+      const typeCls = s.type === 'animated' ? 'type-animated' : 'type-static';
+      const fmtPills = s.available_modes.map(m => {
+        const short = { apng: 'APNG', gif: 'GIF', static: '透過PNG', illustration: '元イラスト' }[m] || m;
+        return `<span class="pill">${short}</span>`;
+      }).join('');
+      const countText = s.extra_count > 0
+        ? `${s.sticker_count}種 + メイン・タブ(${s.extra_count})`
+        : `${s.sticker_count}種`;
+      return `
+        <article class="set-card" data-open-set="${escapeHtml(s.id)}">
+          <div class="set-hero">
+            <div class="set-badges">
+              <span class="pill ${typeCls}">${typeLabel}</span>
+              ${s.status ? `<span class="pill status">${escapeHtml(s.status)}</span>` : ''}
+            </div>
+            ${heroUrl ? `<img src="${heroUrl}" alt="${escapeHtml(s.name)}">` : ''}
+          </div>
+          <div class="set-body">
+            <h2 class="set-title">${escapeHtml(s.name)}</h2>
+            <p class="set-desc">${escapeHtml(s.description)}</p>
+            <div class="set-meta-row">
+              <div class="format-pills">${fmtPills}</div>
+              <span class="open-cta">${escapeHtml(countText)} を開く →</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    view.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1>${escapeHtml(DATA.title || 'スタンプ一覧')}</h1>
+          <div class="sub">上のサムネ付きタブ（Macショートカット: 0=一覧 / 1〜9=各セット / /=検索）からいつでも切り替えられます。</div>
+        </div>
+        <div class="sub">登録セット: ${SETS.length}</div>
+      </div>
+      <div class="set-grid">${cards}</div>
+    `;
+    view.querySelectorAll('.set-card').forEach(card => {
+      card.addEventListener('click', () => switchTab(card.dataset.openSet));
+    });
+  }
+
+  function renderSetDetail(setObj) {
+    if (!setObj) return;
+    const view = document.getElementById('view-set');
+    const mode = state.modeBySet[setObj.id] || setObj.default_mode;
+
+    const modeBtns = setObj.available_modes.map(m => `
+      <button class="seg-btn ${m === mode ? 'active' : ''}" data-mode="${m}">${MODE_LABELS[m] || m}</button>
+    `).join('');
+
+    const bgBtns = BG_MODES.map(b => `
+      <button class="seg-btn ${b.id === state.bg ? 'active' : ''}" data-bg="${b.id}">${b.label}</button>
+    `).join('');
+
+    const copyBgBtns = [
+      { id: 'transparent', label: '透過' },
+      { id: 'white', label: '白背景' },
+    ].map(b => `
+      <button class="seg-btn ${b.id === state.copyBg ? 'active' : ''}" data-copybg="${b.id}">${b.label}</button>
+    `).join('');
+
+    const catList = ['すべて', ...setObj.categories];
+    const catBtns = catList.map(c => `
+      <button class="cat-chip ${c === state.category ? 'active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>
+    `).join('');
+
+    const showReplayAll = mode === 'apng' && setObj.available_modes.includes('apng');
+
+    view.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1>${escapeHtml(setObj.name)}</h1>
+          <div class="sub">${escapeHtml(setObj.description)}</div>
+        </div>
+        <button class="btn" id="btn-back-list">← セット一覧へ</button>
+      </div>
+      <div class="toolbar-panel">
+        <div class="toolbar-row">
+          <span class="group-label">表示</span>
+          <div class="seg" id="mode-seg">${modeBtns}</div>
+          ${showReplayAll ? '<button class="btn primary" id="btn-replay-all">↻ 全件リプレイ</button>' : ''}
+        </div>
+        <div class="toolbar-row">
+          <span class="group-label">背景</span>
+          <div class="seg" id="bg-seg">${bgBtns}</div>
+          <span class="group-label">コピー背景</span>
+          <div class="seg" id="copybg-seg">${copyBgBtns}</div>
+          <input id="search-box" class="search-input" type="search" placeholder="番号・セリフで検索 ( / )" value="${escapeHtml(state.query)}" />
+        </div>
+        <div class="cat-chips" id="cat-chips">${catBtns}</div>
+      </div>
+      <div class="tip-bar">
+        <strong>使い方のコツ：</strong>
+        Mac は「コピー」ボタン（静止画・元イラスト）や「動く GIF」での右クリックコピー・ドラッグ＆ドロップ、数字キー切替に対応。
+        iPhone は画像の長押し（コピー／“写真”に保存）や「📤 共有」ボタンから LINE・メッセージへ直接送れます。
+      </div>
+      <div class="sticker-grid" id="sticker-grid"></div>
+    `;
+
+    document.getElementById('btn-back-list').addEventListener('click', () => switchTab('list'));
+    const replayAllBtn = document.getElementById('btn-replay-all');
+    if (replayAllBtn) {
+      replayAllBtn.addEventListener('click', () => {
+        document.querySelectorAll('#sticker-grid .stage img[data-mode="apng"]').forEach(replayImg);
+      });
+    }
+    view.querySelectorAll('#mode-seg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.modeBySet[setObj.id] = btn.dataset.mode;
+        renderSetDetail(setObj);
+      });
+    });
+    view.querySelectorAll('#bg-seg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bg = btn.dataset.bg;
+        view.querySelectorAll('#bg-seg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.bg === state.bg));
+        document.querySelectorAll('#sticker-grid .stage').forEach(st => {
+          st.className = `stage bg-${state.bg}`;
+        });
+      });
+    });
+    view.querySelectorAll('#copybg-seg .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.copyBg = btn.dataset.copybg;
+        view.querySelectorAll('#copybg-seg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.copybg === state.copyBg));
+      });
+    });
+    view.querySelectorAll('#cat-chips .cat-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.cat;
+        view.querySelectorAll('#cat-chips .cat-chip').forEach(b => b.classList.toggle('active', b.dataset.cat === state.category));
+        renderStickerCards(setObj);
+      });
+    });
+    document.getElementById('search-box').addEventListener('input', e => {
+      state.query = e.target.value;
+      renderStickerCards(setObj);
+    });
+
+    renderStickerCards(setObj);
+  }
+
+  function renderStickerCards(setObj) {
+    const grid = document.getElementById('sticker-grid');
+    if (!grid) return;
+    const desiredMode = state.modeBySet[setObj.id] || setObj.default_mode;
+    const q = state.query.trim().toLowerCase();
+
+    const filtered = setObj.items.filter(it => {
+      if (state.category !== 'すべて' && it.category !== state.category) return false;
+      if (q) {
+        const hay = `${it.id} ${it.label} ${it.category}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty">条件に一致するスタンプがありません。</div>`;
+      return;
+    }
+
+    const cardsHtml = filtered.map(it => {
+      const resolved = resolveItemFormat(it, desiredMode);
+      const srcUrl = resolved ? getAssetUrl(resolved.info.key) : '';
+      const dispMode = resolved ? resolved.mode : 'static';
+      const sizeStr = resolved ? `${resolved.info.w}×${resolved.info.h}px · ${formatKB(resolved.info.bytes)}` : '';
+      const frameStr = resolved && resolved.info.frames > 1 ? ` · ${resolved.info.frames}f` : '';
+      const badgeText = resolved && resolved.isFallback
+        ? (desiredMode === 'illustration' ? '元イラストなし・透過表示' : dispMode.toUpperCase())
+        : ({ apng: 'APNG', gif: 'GIF ∞', static: '透過PNG', illustration: '元イラスト' }[dispMode] || dispMode);
+      const dlButtons = ['apng', 'gif', 'static', 'illustration']
+        .filter(m => it.formats[m])
+        .map(m => `<button class="btn mini" data-dl-mode="${m}" data-item-id="${escapeHtml(it.id)}">${DL_LABELS[m]}</button>`)
+        .join('');
+      const headPrefix = it.is_extra ? '' : `No.${escapeHtml(it.id)} `;
+      const replayBtn = dispMode === 'apng'
+        ? `<button class="btn mini" data-replay="${escapeHtml(it.id)}" title="先頭から再生">↻</button>`
+        : '';
+      const copyLabel = desiredMode === 'illustration' && it.formats.illustration ? '📋 元イラストコピー' : '📋 静止画コピー';
+      const shareBtn = CAN_SHARE
+        ? `<button class="btn" data-share-img="${escapeHtml(it.id)}" title="共有シートで送信・保存">📤 共有</button>`
+        : '';
+
+      return `
+        <article class="card" data-item-id="${escapeHtml(it.id)}">
+          <div class="card-head">
+            <div>
+              <div class="card-title">${headPrefix}${escapeHtml(it.label)}</div>
+              <div class="card-meta">${escapeHtml(sizeStr + frameStr)}${it.meta ? ' · ' + escapeHtml(it.meta) : ''}</div>
+            </div>
+            ${replayBtn}
+          </div>
+          <div class="stage bg-${state.bg}">
+            ${srcUrl ? `<img src="${srcUrl}" data-key="${escapeHtml(resolved.info.key)}" data-mode="${dispMode}" loading="lazy" decoding="async" draggable="true" alt="${escapeHtml(it.label)}">` : ''}
+            <span class="stage-badge ${resolved && resolved.isFallback ? 'fallback' : ''}">${escapeHtml(badgeText)}</span>
+          </div>
+          <div class="card-actions">
+            <div class="action-row">
+              <button class="btn primary copy-main" data-copy-img="${escapeHtml(it.id)}">${copyLabel}</button>
+              ${shareBtn}
+              <button class="btn" data-copy-text="${escapeHtml(it.label)}" title="セリフをコピー">💬 セリフ</button>
+            </div>
+            <div class="dl-row">${dlButtons}</div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    grid.innerHTML = cardsHtml;
+
+    const itemMap = new Map(setObj.items.map(it => [it.id, it]));
+    grid.querySelectorAll('[data-copy-img]').forEach(btn => {
+      btn.addEventListener('click', () => copyImage(itemMap.get(btn.dataset.copyImg), desiredMode));
+    });
+    grid.querySelectorAll('[data-share-img]').forEach(btn => {
+      btn.addEventListener('click', () => shareAsset(setObj, itemMap.get(btn.dataset.shareImg), desiredMode));
+    });
+    grid.querySelectorAll('[data-copy-text]').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copyText));
+    });
+    grid.querySelectorAll('[data-dl-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const it = itemMap.get(btn.dataset.itemId);
+        const m = btn.dataset.dlMode;
+        if (it && it.formats[m]) downloadAsset(setObj.id, it.id, m, it.formats[m].key);
+      });
+    });
+    grid.querySelectorAll('[data-replay]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const img = btn.closest('.card')?.querySelector('.stage img');
+        if (img) replayImg(img);
+      });
+    });
+    grid.querySelectorAll('.stage img[data-mode="apng"]').forEach(img => {
+      img.addEventListener('click', () => replayImg(img));
+    });
+  }
+
+  window.addEventListener('keydown', e => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    const isTyping = tag === 'input' || tag === 'textarea';
+    if (e.key === 'Escape' && isTyping) {
+      e.target.value = '';
+      state.query = '';
+      const activeSet = SETS.find(s => s.id === state.activeTab);
+      if (activeSet) renderStickerCards(activeSet);
+      e.target.blur();
+      return;
+    }
+    if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '0') {
+      switchTab('list');
+    } else if (e.key >= '1' && e.key <= '9') {
+      const idx = Number(e.key) - 1;
+      if (SETS[idx]) switchTab(SETS[idx].id);
+    } else if (e.key === '/' && state.activeTab !== 'list') {
+      e.preventDefault();
+      document.getElementById('search-box')?.focus();
+    }
+  });
+
+  async function init() {
+    const loadingEl = document.getElementById('view-loading');
+    try {
+      const res = await fetch('./data/gallery.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      DATA = await res.json();
+      ASSETS = DATA.assets || {};
+      SETS = DATA.sets || [];
+      SETS.forEach(s => { state.modeBySet[s.id] = s.default_mode || 'static'; });
+      loadingEl.classList.add('hidden');
+      document.getElementById('view-list').classList.remove('hidden');
+      renderTabs();
+      renderSetList();
+    } catch (err) {
+      loadingEl.textContent = 'スタンプ一覧データの読み込みに失敗しました。ページを再読み込みしてください。';
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
